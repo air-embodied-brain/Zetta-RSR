@@ -1,5 +1,20 @@
 const config=await fetch('./project.json').then(r=>{if(!r.ok)throw Error('Cannot load project configuration');return r.json()});
-if(config.authors.length){const el=document.querySelector('#authors');el.textContent=config.authors.join(', ');if(config.affiliations.length){const p=document.createElement('p');p.textContent=config.affiliations.join(' · ');el.append(p)}}
+if(config.authors.length){
+ const el=document.querySelector('#authors');el.replaceChildren();
+ const names=document.createElement('div');names.className='author-list';
+ config.authors.forEach(author=>{
+  const item=document.createElement('span');item.className='author-name';
+  item.append(document.createTextNode(author.name));
+  const marks=document.createElement('sup');marks.textContent=[author.affiliation,author.equalContribution?'*':null,author.corresponding?'†':null].filter(Boolean).join(',');
+  item.append(marks);names.append(item);
+ });
+ const affiliations=document.createElement('div');affiliations.className='affiliation-list';
+ config.affiliations.forEach((name,i)=>{const row=document.createElement('div'),mark=document.createElement('sup');mark.textContent=i+1;row.append(mark,document.createTextNode(' '+name));affiliations.append(row)});
+ const notes=document.createElement('p');notes.className='author-notes';notes.append(document.createTextNode('* Equal contribution.  † Corresponding author: '));
+ const corresponding=config.authors.find(a=>a.corresponding);
+ if(corresponding){const link=document.createElement('a');link.href='mailto:'+corresponding.email;link.textContent=corresponding.name+' ('+corresponding.email+')';notes.append(link)}
+ el.append(names,affiliations,notes);
+}
 for(const [id,url,label] of [['paper-link',config.paperUrl,'Paper'],['code-link',config.codeUrl,'Code']]){if(url){const a=document.getElementById(id);a.href=url;a.textContent=label;a.classList.remove('disabled');a.removeAttribute('aria-disabled')}}
 for(const [key,id] of [['demo','demo-video'],['method','method-video'],['reconstruction','reconstruction-video']]){if(config.videos[key]){const v=document.getElementById(id);v.querySelector('source').src=config.videos[key];v.load()}}
 const inventory=await fetch('./asset-inventory.json').then(r=>r.json());

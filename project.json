@@ -1,6 +1,61 @@
 {
-  "authors": [],
-  "affiliations": [],
+  "authors": [
+    {
+      "name": "Yikai Zheng",
+      "affiliation": 1,
+      "equalContribution": true
+    },
+    {
+      "name": "Fu Chen",
+      "affiliation": 2,
+      "equalContribution": true
+    },
+    {
+      "name": "Xin Ding",
+      "affiliation": 2,
+      "equalContribution": true
+    },
+    {
+      "name": "Kejun Gao",
+      "affiliation": 1
+    },
+    {
+      "name": "Xuanyi Xie",
+      "affiliation": 1
+    },
+    {
+      "name": "Xiangyu Li",
+      "affiliation": 1
+    },
+    {
+      "name": "Bingjia Huang",
+      "affiliation": 3
+    },
+    {
+      "name": "Kun Li",
+      "affiliation": 1
+    },
+    {
+      "name": "Hao Wu",
+      "affiliation": 4
+    },
+    {
+      "name": "Yunxin Liu",
+      "affiliation": 1
+    },
+    {
+      "name": "Ting Cao",
+      "affiliation": 1,
+      "corresponding": true,
+      "email": "tingcao@mail.tsinghua.edu.cn"
+    }
+  ],
+  "affiliations": [
+    "Institute for AI Industry Research (AIR), Tsinghua University",
+    "University of Science and Technology of China",
+    "University of Electronic Science and Technology of China",
+    "Nanjing University"
+  ],
   "paperUrl": "",
   "codeUrl": "https://github.com/air-embodied-brain/Zetta-Embodiment/tree/feat/rsr",
   "bibtex": "",

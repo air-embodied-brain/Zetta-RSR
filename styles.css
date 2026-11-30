@@ -14,3 +14,11 @@
 #results .result-highlights strong{display:block;color:#0f766e;font-size:2.1rem;font-weight:800;line-height:1.25}
 #results .result-highlights span{display:block;margin-top:.75rem;color:#374b47;font-size:1rem;font-weight:500;line-height:1.5}
 @media(max-width:700px){#results .result-highlights{grid-template-columns:1fr}#results .result-highlights>div{min-height:140px}}
+
+/* Author metadata, shared with the paper. */
+.author-list{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1.1rem;max-width:960px;margin:0 auto 1rem;color:var(--ink,inherit)}
+.author-name{white-space:nowrap}
+.author-name sup{font-size:.7em;margin-left:.15em}
+.affiliation-list{font-size:.86rem;line-height:1.65}
+.author-notes{font-size:.8rem;line-height:1.6;margin:.7rem 0 0}
+.author-notes a{color:inherit;text-decoration:underline;text-underline-offset:3px}
