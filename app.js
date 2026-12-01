@@ -1,23 +1,17 @@
-const config=await fetch('./project.json').then(r=>{if(!r.ok)throw Error('Cannot load project configuration');return r.json()});
-if(config.authors.length){
- const el=document.querySelector('#authors');el.replaceChildren();
- const names=document.createElement('div');names.className='author-list';
- config.authors.forEach(author=>{
-  const item=document.createElement('span');item.className='author-name';
-  item.append(document.createTextNode(author.name));
-  const marks=document.createElement('sup');marks.textContent=[author.affiliation,author.equalContribution?'*':null,author.corresponding?'†':null].filter(Boolean).join(',');
-  item.append(marks);names.append(item);
- });
- const affiliations=document.createElement('div');affiliations.className='affiliation-list';
- config.affiliations.forEach((name,i)=>{const row=document.createElement('div'),mark=document.createElement('sup');mark.textContent=i+1;row.append(mark,document.createTextNode(' '+name));affiliations.append(row)});
- const notes=document.createElement('p');notes.className='author-notes';notes.append(document.createTextNode('* Equal contribution.  † Corresponding authors: '));
- const corresponding=config.authors.filter(a=>a.corresponding);
- corresponding.forEach((author,i)=>{if(i)notes.append(document.createTextNode(', '));const link=document.createElement('a');link.href='mailto:'+author.email;link.textContent=author.name+' ('+author.email+')';notes.append(link)});
- el.append(names,affiliations,notes);
-}
+const config=JSON.parse(document.getElementById('project-config').textContent);
 for(const [id,url,label] of [['paper-link',config.paperUrl,'Paper'],['code-link',config.codeUrl,'Code']]){if(url){const a=document.getElementById(id);a.href=url;a.textContent=label;a.classList.remove('disabled');a.removeAttribute('aria-disabled')}}
 for(const [key,id] of [['demo','demo-video'],['method','method-video'],['reconstruction','reconstruction-video']]){if(config.videos[key]){const v=document.getElementById(id);v.querySelector('source').src=config.videos[key];v.load()}}
-const inventory=await fetch('./asset-inventory.json').then(r=>r.json());
+// Start the room independently of the rollout video inventory.
+if(config.room?.modelUrl){
+ import('./room-viewer.js').then(m=>m.mountRoom(document.getElementById('room-viewer'),config.room)).catch(error=>{
+  console.error('Room initialization failed:',error);
+  const host=document.getElementById('room-viewer');
+  const status=document.getElementById('room-status')||document.createElement('p');
+  status.textContent='The interactive room could not load. Please reload or check access to cdn.jsdelivr.net.';
+  if(!status.isConnected){status.setAttribute('role','status');host.append(status)}
+ });
+}
+const inventory=await fetch('./asset-inventory.json').then(r=>{if(!r.ok)throw Error('Cannot load video inventory');return r.json()}).catch(error=>{console.error(error);return []});
 for(const domain of ['sim','real']){
  const panel=document.getElementById(`matrix-${domain}`),rows=inventory.filter(a=>a.path.startsWith(`assets/videos/${domain}-`));
  function figure(a){const fig=document.createElement('figure'),v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.src=a.path;v.poster=a.poster||a.path.replace('videos/','images/').replace('.mp4','-poster.jpg');v.setAttribute('aria-label',(a.task||domain)+' '+(a.label||'rollout'));const cap=document.createElement('figcaption');cap.textContent=a.label||a.role.split(': ').slice(1).join(': ').replace(/^\d+_/,'').replaceAll('_',' ');fig.append(v,cap);return fig}
@@ -29,4 +23,3 @@ const tabs=[...document.querySelectorAll('[role=tab]')];function select(tab){tab
 // Avoid multiple simultaneous narration tracks without autoplaying any media.
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 if(config.bibtex){document.getElementById('citation-status').hidden=true;const pre=document.getElementById('bibtex');pre.textContent=config.bibtex;pre.hidden=false;const button=document.getElementById('copy-citation');button.hidden=false;button.onclick=async()=>{try{await navigator.clipboard.writeText(config.bibtex);document.getElementById('copy-status').textContent='Citation copied.'}catch{document.getElementById('copy-status').textContent='Select and copy the citation above.'}}}
-if(config.room.modelUrl){import('./room-viewer.js').then(m=>m.mountRoom(document.getElementById('room-viewer'),config.room)).catch(()=>{document.getElementById('room-status').textContent='The room could not load. Check the model path and network connection.'})}
