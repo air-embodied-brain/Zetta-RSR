@@ -13,7 +13,9 @@
     {
       "name": "Xin Ding",
       "affiliation": 2,
-      "equalContribution": true
+      "equalContribution": true,
+      "corresponding": true,
+      "email": "xinding64@mail.ustc.edu.cn"
     },
     {
       "name": "Kejun Gao",

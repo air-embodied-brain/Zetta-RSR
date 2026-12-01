@@ -10,9 +10,9 @@ if(config.authors.length){
  });
  const affiliations=document.createElement('div');affiliations.className='affiliation-list';
  config.affiliations.forEach((name,i)=>{const row=document.createElement('div'),mark=document.createElement('sup');mark.textContent=i+1;row.append(mark,document.createTextNode(' '+name));affiliations.append(row)});
- const notes=document.createElement('p');notes.className='author-notes';notes.append(document.createTextNode('* Equal contribution.  † Corresponding author: '));
- const corresponding=config.authors.find(a=>a.corresponding);
- if(corresponding){const link=document.createElement('a');link.href='mailto:'+corresponding.email;link.textContent=corresponding.name+' ('+corresponding.email+')';notes.append(link)}
+ const notes=document.createElement('p');notes.className='author-notes';notes.append(document.createTextNode('* Equal contribution.  † Corresponding authors: '));
+ const corresponding=config.authors.filter(a=>a.corresponding);
+ corresponding.forEach((author,i)=>{if(i)notes.append(document.createTextNode(', '));const link=document.createElement('a');link.href='mailto:'+author.email;link.textContent=author.name+' ('+author.email+')';notes.append(link)});
  el.append(names,affiliations,notes);
 }
 for(const [id,url,label] of [['paper-link',config.paperUrl,'Paper'],['code-link',config.codeUrl,'Code']]){if(url){const a=document.getElementById(id);a.href=url;a.textContent=label;a.classList.remove('disabled');a.removeAttribute('aria-disabled')}}
