@@ -21,10 +21,5 @@ const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(op
 const boardButton=document.createElement('button');boardButton.className='pill';boardButton.textContent='Whiteboard';badge.append(boardButton);boardButton.onclick=()=>{camera.position.set(2.05,1.55,-.25);controls.target.set(2.8,1.2,-1.08);controls.update()};badge.querySelector('button').onclick=()=>controls.reset();
 renderer.domElement.addEventListener('keydown',e=>{if(!['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,camera.up);const dir=['w','ArrowUp'].includes(e.key)?forward:['s','ArrowDown'].includes(e.key)?forward.negate():['d','ArrowRight'].includes(e.key)?right:right.negate();dir.multiplyScalar(.15);camera.position.add(dir);controls.target.add(dir)});
 new ResizeObserver(()=>{const w=host.clientWidth,h=matchMedia('(max-width:760px)').matches?380:540;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(Math.PI/4)/camera.aspect));camera.updateProjectionMatrix();composer.setSize(w,h)}).observe(host);
-// Preserve rendering quality while avoiding GPU work offscreen or in background tabs.
-let visible=false;
-const render=()=>{controls.update();camera.position.clamp(limits.min,limits.max);controls.target.clamp(limits.min,limits.max);composer.render()};
-const updateLoop=()=>renderer.setAnimationLoop(visible&&!document.hidden?render:null);
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;updateLoop()},{threshold:0}).observe(host);
-document.addEventListener('visibilitychange',updateLoop);
+renderer.setAnimationLoop(()=>{controls.update();camera.position.clamp(limits.min,limits.max);controls.target.clamp(limits.min,limits.max);composer.render()});
 }
