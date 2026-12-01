@@ -24,3 +24,8 @@
 .author-notes a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 .author-notes a{display:inline-block}
+
+.media-shell{position:relative}
+.media-shell video{display:block;width:100%}
+.media-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ffffff99;border-radius:999px;padding:.8rem 1.25rem;background:#132e36e8;color:#fff;font:inherit;cursor:pointer;box-shadow:0 2px 14px #0003}
+.media-play:hover,.media-play:focus-visible{background:#204f5b}
