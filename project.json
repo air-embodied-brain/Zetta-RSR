@@ -58,9 +58,9 @@
     "University of Electronic Science and Technology of China",
     "Nanjing University"
   ],
-  "paperUrl": "",
+  "paperUrl": "https://arxiv.org/abs/2611.41455",
   "codeUrl": "https://github.com/air-embodied-brain/Zetta-Embodiment/tree/feat/rsr",
-  "bibtex": "",
+  "bibtex": "@misc{zheng2026zettarsr,\n  title={Zetta-RSR: Scaling VLA Post-Training with Interface-Guided Real-Sim-Real Data Collection},\n  author={Yikai Zheng and Fu Chen and Xin Ding and Kejun Gao and Xuanyi Xie and Xiangyu Li and Bingjia Huang and Kun Li and Hao Wu and Yunxin Liu and Ting Cao},\n  year={2026},\n  eprint={2611.41455},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2611.41455}\n}",
   "room": {
     "modelUrl": "assets/models/room-web-v3.glb",
     "bounds": {
