@@ -22,3 +22,5 @@
 .affiliation-list{font-size:.86rem;line-height:1.65}
 .author-notes{font-size:.8rem;line-height:1.6;margin:.7rem 0 0}
 .author-notes a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.author-notes a{display:inline-block}
