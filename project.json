@@ -79,5 +79,6 @@
   "videos": {
     "demo": "assets/videos/demo.mp4?v=2",
     "method": "assets/videos/method.mp4"
-  }
+  },
+  "modelUrl": "https://huggingface.co/fredzheng/zetta-rsr-pi05-v14-replay1800"
 }
